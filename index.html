@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html>
+<body>
+
+<h2>AI Job Description Analyzer</h2>
+
+<textarea id="jd" rows="10" cols="70"></textarea><br>
+<button onclick="analyze()">Analyze</button>
+
+<pre id="result"></pre>
+
+<script>
+async function analyze(){
+  let jd = document.getElementById("jd").value;
+
+  let res = await fetch("/analyze",{
+    method:"POST",
+    headers:{"Content-Type":"application/json"},
+    body:JSON.stringify({jd:jd})
+  });
+
+  let data = await res.json();
+  document.getElementById("result").innerText = data.response;
+}
+</script>
+
+</body>
+</html>
